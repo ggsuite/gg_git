@@ -7,6 +7,7 @@
 import 'dart:io';
 
 import 'package:gg_git/gg_git.dart';
+import 'package:gg_process/gg_process.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -468,6 +469,24 @@ void main() {
         expect(calls.where((c) => c[1] == 'config'), isEmpty);
       });
 
+      test('reads GIT_SSH_COMMAND from GgPlatformDelegate', () async {
+        GgPlatformDelegate.current = _Env({
+          'GIT_SSH_COMMAND': 'ssh -p 22',
+          'HOME': 'h',
+        });
+        addTearDown(() => GgPlatformDelegate.current = null);
+        final (run, _, sshCommands) = fakeGit(configured: '');
+
+        await SshHostKeys(processRunner: run)
+            .scan('git@github.com:ggsuite/gg.git');
+
+        expect(sshCommands.single, startsWith('ssh -p 22 -o '));
+        expect(
+          SshHostKeys.defaultKnownHostsPath(directoryExists: (_) => true),
+          p.join('h', '.ssh', 'known_hosts'),
+        );
+      });
+
       test('uses the ssh command of core.sshCommand', () async {
         final (run, _, sshCommands) = fakeGit(configured: 'ssh -F cfg\n');
         final hostKeys = SshHostKeys(processRunner: run, environment: {});
@@ -587,4 +606,14 @@ void main() {
       });
     });
   });
+}
+
+/// A platform with the environment [environment].
+class _Env extends GgPlatformDelegate {
+  _Env(this._environment);
+
+  final Map<String, String> _environment;
+
+  @override
+  Map<String, String> get environment => _environment;
 }

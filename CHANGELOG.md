@@ -5,6 +5,9 @@
 ### Changed
 
 - Upgrade the SDK and the DNA and run migrate_doc_structure.dart
+- Read the environment of SshHostKeys from the delegate
+
+SshHostKeys takes GIT_SSH_COMMAND and the home folder from GgPlatformDelegate instead of dart:io's Platform
 
 ## 4.10.0 - 2026-11-19
 
