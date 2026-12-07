@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 4.10.1 - 2026-12-07
 
 ### Changed
 
 - Upgrade the SDK and the DNA and run migrate_doc_structure.dart
+- Read the environment of SshHostKeys from the delegate
+- Name GgPlatformDelegate in index.jsonc
 
 ## 4.10.0 - 2026-11-19
 

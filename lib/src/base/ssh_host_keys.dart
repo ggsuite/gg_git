@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:gg_process/gg_process.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:path/path.dart' as p;
 
@@ -84,7 +85,7 @@ class SshHostKeys {
     this._knownHostsPath,
     Map<String, String>? environment,
   }) : _processRunner = processRunner ?? defaultProcessRunner,
-       _environment = environment ?? Platform.environment;
+       _environment = environment ?? GgPlatformDelegate.current.environment;
 
   /// The known_hosts file [trust] adds keys to. Found only when needed:
   /// [defaultKnownHostsPath] may look at a network home folder.
@@ -364,7 +365,7 @@ class SshHostKeys {
     Map<String, String>? environment,
     bool Function(String path)? directoryExists,
   }) {
-    final env = environment ?? Platform.environment;
+    final env = environment ?? GgPlatformDelegate.current.environment;
     final exists = directoryExists ?? (path) => Directory(path).existsSync();
     String knownHosts(String home) => p.join(home, '.ssh', 'known_hosts');
 

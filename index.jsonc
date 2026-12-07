@@ -23,7 +23,7 @@
   "interfaces": {
     // "<repo-a>": "why / API"
     "uses": {
-      "gg_process": "defaultProcessRunner of every git call",
+      "gg_process": "defaultProcessRunner of every git call; GgPlatformDelegate: environment of SshHostKeys",
       "gg_args": "DirCommand base of the commands",
       "gg_status_printer": "progress output",
       "gg_console_colors": "colored output",
